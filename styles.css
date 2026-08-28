@@ -1,0 +1,146 @@
+/* ---------- palette (single cream theme) ---------- */
+:root{
+  --cream:#fdf3df; --cream-2:#fbe9c8; --paper:#fffaf0;
+  --ink:#43392b; --muted:#8c8070;
+  --coral:#d8503f; --coral-deep:#bf3f2f;
+  --olive:#7c8a37; --olive-deep:#5f6c27;
+  --pink:#f3a7b9; --pink-soft:#f8ccd5;
+  --grid-bg:#f6c8d0; --grid-line:#e88198;
+  --sun:#f2c14e;
+  --tape:rgba(242,193,78,.55);
+  --shadow:rgba(74,55,32,.16);
+  --line:rgba(74,55,32,.14);
+  --title:"Times New Roman", Times, Georgia, serif;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:"Nunito",system-ui,-apple-system,sans-serif;
+  font-size:17px; line-height:1.72; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+.bn{font-family:"Hind Siliguri","Nunito",sans-serif}
+img{max-width:100%; display:block}
+a{color:inherit}
+h1,h2,h3{margin:0}
+
+/* ---------- nav ---------- */
+nav{
+  background:var(--cream); display:flex; align-items:center; justify-content:center;
+  gap:clamp(1rem,4vw,3.4rem); padding:1.1rem 1.2rem; flex-wrap:wrap;
+  border-bottom:1px dashed var(--line); position:relative; z-index:5;
+}
+nav a.link{font-family:"Fredoka",sans-serif; font-size:.74rem; letter-spacing:.15em;
+  text-transform:uppercase; text-decoration:none; color:var(--ink); opacity:.8;
+  padding:.2rem .1rem; border-bottom:2px solid transparent; transition:.2s}
+nav a.link:hover{opacity:1; border-color:var(--coral); color:var(--coral)}
+.logo{font-family:"Fredoka",sans-serif; font-weight:700; font-size:1.5rem; white-space:nowrap}
+.logo b:nth-child(1){color:var(--coral)} .logo b:nth-child(2){color:var(--olive)}
+.logo b:nth-child(3){color:var(--pink)} .logo b:nth-child(4){color:var(--sun)}
+.logo b:nth-child(5){color:var(--olive-deep)} .logo .pen{color:var(--coral)}
+
+/* ---------- generic band ---------- */
+.band{position:relative; padding:clamp(3.5rem,8vw,6.5rem) 1.3rem; overflow:hidden}
+.wrap{max-width:1080px; margin:0 auto; position:relative; z-index:2}
+.narrow{max-width:660px}
+.torn{position:absolute; left:0; top:-1px; width:100%; height:46px; z-index:3; line-height:0}
+.torn.bottom{top:auto; bottom:-1px; transform:scaleY(-1)}
+.torn svg{width:100%; height:100%; display:block}
+.torn path{fill:var(--sec)}
+
+/* eyebrow + headings */
+.eyebrow{font-family:"Fredoka",sans-serif; text-transform:uppercase; letter-spacing:.22em;
+  font-size:.72rem; color:var(--coral); margin:0 0 .5rem; font-weight:600}
+.eyebrow .bn{letter-spacing:0; text-transform:none; font-size:.95rem; color:var(--muted)}
+.script{font-family:var(--title); color:var(--olive-deep); line-height:1.06; font-weight:700;
+  font-size:clamp(2.1rem,5.4vw,3.5rem); text-wrap:balance; margin:.1rem 0 1.1rem; letter-spacing:.01em}
+.script.coral{color:var(--coral)}
+.script.pink{color:var(--pink)}
+p{margin:0 0 1.15rem; max-width:62ch}
+p:last-child{margin-bottom:0}
+.lead{font-size:1.06rem}
+
+/* ---------- hero (title only) ---------- */
+.hero{background:var(--cream); text-align:center; padding:clamp(3.5rem,8vw,6rem) 1.3rem clamp(3rem,6vw,4.5rem)}
+.hero-inner{max-width:780px; margin:0 auto}
+.hero .kicker{font-family:"Fredoka",sans-serif; letter-spacing:.24em; text-transform:uppercase;
+   font-size:.78rem; color:var(--coral); font-weight:600; margin-bottom:1rem}
+.hero h1{font-family:var(--title); font-weight:700; color:var(--olive-deep);
+   font-size:clamp(2.6rem,6.6vw,4.4rem); line-height:1.04; margin:0 0 1.1rem; text-wrap:balance}
+.hero p{color:var(--ink); font-size:1.08rem; max-width:56ch; margin:0 auto 0}
+.btn{display:inline-flex; align-items:center; gap:.5rem; margin-top:1.6rem;
+   background:var(--coral); color:#fff6ee; text-decoration:none; font-family:"Fredoka",sans-serif;
+   font-weight:500; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem;
+   padding:.85rem 1.5rem; border-radius:40px; box-shadow:0 8px 18px var(--shadow);
+   transition:transform .2s, background .2s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg); background:var(--coral-deep)}
+
+/* ---------- photo frames ---------- */
+.photo{position:relative; background:var(--paper); padding:12px; border-radius:14px;
+   box-shadow:0 14px 30px var(--shadow); border:1px solid var(--line)}
+.photo img{border-radius:6px; width:100%}
+.photo .cap{font-family:"Caveat",cursive; font-size:1.35rem; color:var(--muted);
+   text-align:center; padding:.35rem .2rem .1rem; line-height:1.1}
+.photo.tilt-l{transform:rotate(-2.4deg)} .photo.tilt-r{transform:rotate(2.2deg)}
+.photo::before,.photo::after{content:""; position:absolute; width:96px; height:30px;
+   background:var(--tape); top:-13px; box-shadow:0 3px 6px var(--shadow)}
+.photo::before{left:22px; transform:rotate(-6deg)}
+.photo::after{right:22px; transform:rotate(5deg)}
+.photo.blob img{border-radius:62% 38% 55% 45% / 55% 48% 52% 45%}
+.gingham{padding:14px; border-radius:16px; background:
+   repeating-linear-gradient(0deg, var(--olive) 0 3px, transparent 3px 20px),
+   repeating-linear-gradient(90deg, var(--olive) 0 3px, transparent 3px 20px), var(--paper)}
+.gingham .mat{background:var(--paper); border-radius:9px; padding:9px 9px 3px}
+
+/* two-col memory rows */
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.6rem,5vw,3.4rem); align-items:center}
+.row2.rev .txt{order:2}
+.photo-pair{display:grid; grid-template-columns:1fr 1fr; gap:1rem; align-items:start}
+
+/* cards */
+.cards{display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; margin-top:2.2rem}
+.card{background:var(--paper); border-radius:16px; padding:1.4rem 1.3rem 1.5rem;
+   border:1px solid var(--line); box-shadow:0 10px 24px var(--shadow)}
+.card .t{font-family:"Fredoka",sans-serif; font-weight:600; color:#fff6ee; background:var(--coral);
+   display:inline-block; padding:.25rem .8rem; border-radius:20px; font-size:.72rem;
+   letter-spacing:.06em; margin-bottom:.7rem}
+.card:nth-child(2) .t{background:var(--olive)} .card:nth-child(3) .t{background:var(--pink); color:#5b2733}
+.card p{font-size:.98rem; margin:0; color:var(--ink)}
+.card .num{font-family:var(--title); font-weight:700; font-size:1.7rem; color:var(--olive-deep); line-height:1; margin-bottom:.4rem}
+
+/* section bg helpers */
+.b-grid{background:
+   linear-gradient(var(--grid-line) 1.5px, transparent 1.5px) 0 0/48px 48px,
+   linear-gradient(90deg, var(--grid-line) 1.5px, transparent 1.5px) 0 0/48px 48px,
+   var(--grid-bg); --sec:var(--grid-bg)}
+.b-cream{background:var(--cream); --sec:var(--cream)}
+.b-cream2{background:var(--cream-2); --sec:var(--cream-2)}
+
+/* leaving mini */
+.mini{text-align:center; max-width:640px; margin:0 auto}
+
+/* doodles */
+.doodle{position:absolute; z-index:1; pointer-events:none; user-select:none;
+   font-family:"Caveat",cursive; font-weight:700; opacity:.5}
+.d-math{color:var(--olive); font-size:2.6rem}
+.d-pink{color:var(--pink); opacity:.7}
+.heart{color:var(--coral); opacity:.5}
+.board{position:absolute; z-index:1; opacity:.32; color:var(--olive-deep);
+   font-family:"Caveat",cursive; font-weight:600; font-size:1.4rem; line-height:1.3; pointer-events:none}
+
+/* reveal */
+.rise{opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)}
+.rise.in{opacity:1; transform:none}
+
+@media (max-width:760px){
+  .row2{grid-template-columns:1fr} .row2.rev .txt{order:0}
+  .cards{grid-template-columns:1fr}
+  p{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important}
+  .rise{opacity:1; transform:none; transition:none}
+  html{scroll-behavior:auto}
+}
